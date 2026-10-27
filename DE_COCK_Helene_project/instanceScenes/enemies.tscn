@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://ds73vtjask63a"]
+
+[ext_resource type="Script" uid="uid://cylx1uiqkp0xl" path="res://scirpts/enemies.gd" id="1_1gdyw"]
+[ext_resource type="Texture2D" uid="uid://c0dkhvplysfee" path="res://assets/graphics/enemies/meteor_detailedLarge.png" id="1_xi3vg"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_umps6"]
+radius = 23.086792
+
+[node name="Enemies" type="RigidBody2D" unique_id=2120045464]
+script = ExtResource("1_1gdyw")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1749369616]
+shape = SubResource("CircleShape2D_umps6")
+debug_color = Color(0.88235295, 0, 0.8117647, 0.64705884)
+
+[node name="Sprite2D" type="Sprite2D" parent="CollisionShape2D" unique_id=838513185]
+texture = ExtResource("1_xi3vg")
