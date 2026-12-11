@@ -2,14 +2,29 @@
 extends CharacterBody2D
 
 @export var speed: int = 400
+@export var max_lives: int = 5
+var lives: int
 var angular_speed: float = PI
 var margin:= Vector2(24, 24)
 var world_bounds: Rect2
+var is_cooldown: bool = false
+var cooldown_time: float = 1.5
 
-@onready var flame = $Flame
+
+@onready var flame: Sprite2D = $Flame
+
+signal hurt(lives)
+signal died
+
+func _set_lives(lives_number) -> void:
+	lives += min(lives_number, max_lives)
+
+func _get_lives() -> int:
+	return lives
 
 func _ready() -> void:
 	world_bounds = get_viewport_rect()
+	_set_lives(max_lives)
 
 func _physics_process(delta):
 	var direction := Input.get_axis("ui_left", "ui_right")
@@ -36,3 +51,26 @@ func _physics_process(delta):
 	flame.visible = thrusting
 	if thrusting:
 		flame.scale.y = randf_range(0.6, 1.5) 
+
+
+func hit():
+	if is_cooldown:
+		return   # ignore hits during invincibility
+	print('Hit from ship')
+	_set_lives(-1)
+	hurt.emit(_get_lives())
+	_start_coolddown()
+	print(_get_lives())
+	if lives <= 0:
+		died.emit()
+		print('dead')
+		return
+
+func _start_coolddown():
+	is_cooldown = true
+	#change alpha to signal invincibility moment
+	var tween:Tween = create_tween().set_loops(int(cooldown_time / 0.5))
+	tween.tween_property(self, "modulate:a", 0.2, 0.1)
+	tween.tween_property(self, "modulate:a", 1.0, 0.1)
+	await get_tree().create_timer(cooldown_time).timeout
+	is_cooldown = false

@@ -9,6 +9,8 @@ radius = 11.0
 height = 46.0
 
 [node name="ship" type="CharacterBody2D" unique_id=866000458]
+collision_mask = 2
+motion_mode = 1
 script = ExtResource("2_v4325")
 
 [node name="Flame" type="Sprite2D" parent="." unique_id=2024181530]
@@ -16,10 +18,11 @@ position = Vector2(0, 45.000004)
 scale = Vector2(0.44171235, 0.9440637)
 texture = ExtResource("3_ydwj3")
 
+[node name="ShipSprite" type="Sprite2D" parent="." unique_id=287153256]
+position = Vector2(0, 4)
+texture = ExtResource("1_4cq66")
+
 [node name="CollisionPolygon2D" type="CollisionShape2D" parent="." unique_id=1993390857]
 position = Vector2(0, 4)
 shape = SubResource("CapsuleShape2D_yie12")
 debug_color = Color(0.84313726, 0.25490198, 0.7058824, 1)
-
-[node name="ShipSprite" type="Sprite2D" parent="CollisionPolygon2D" unique_id=287153256]
-texture = ExtResource("1_4cq66")
