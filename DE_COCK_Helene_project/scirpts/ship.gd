@@ -1,20 +1,25 @@
 
 extends CharacterBody2D
 
+const BULLET = preload("res://instanceScenes/bullet.tscn")
+
+signal hurt(lives)
+signal died
+
+@onready var flame: Sprite2D = $Flame
+
 @export var speed: int = 400
 @export var max_lives: int = 5
+@export var fire_rate := 0.25   # seconds between shots
+
 var lives: int
 var angular_speed: float = PI
 var margin:= Vector2(24, 24)
 var world_bounds: Rect2
 var is_cooldown: bool = false
 var cooldown_time: float = 1.5
+var can_shoot := true
 
-
-@onready var flame: Sprite2D = $Flame
-
-signal hurt(lives)
-signal died
 
 func _set_lives(lives_number) -> void:
 	lives += min(lives_number, max_lives)
@@ -27,30 +32,33 @@ func _ready() -> void:
 	_set_lives(max_lives)
 
 func _physics_process(delta):
-	var direction := Input.get_axis("ui_left", "ui_right")
-	rotation += angular_speed * direction * delta
+	movement(delta)
+	if Input.is_action_pressed("shoot") and can_shoot:
+		shoot()
 
-	var forward := Vector2.UP.rotated(rotation)
-	var thrusting := Input.is_action_pressed("ui_up")
 
-	if thrusting:
-		velocity = forward * speed
-	elif Input.is_action_pressed("ui_down"):
-		velocity = -forward * speed
-	else:
-		velocity = Vector2.ZERO
+func movement(delta):
+		var direction := Input.get_axis("ui_left", "ui_right")
+		rotation += angular_speed * direction * delta
 
-	move_and_slide()
+		var forward := Vector2.UP.rotated(rotation)
+		var thrusting := Input.is_action_pressed("ui_up")
 
-	# Keep the player inside the world
-	global_position = global_position.clamp(
-		world_bounds.position + margin,
-		world_bounds.end - margin
-	)
-
-	flame.visible = thrusting
-	if thrusting:
-		flame.scale.y = randf_range(0.6, 1.5) 
+		if thrusting:
+			velocity = forward * speed
+		elif Input.is_action_pressed("ui_down"):
+			velocity = -forward * speed
+		else:
+			velocity = Vector2.ZERO
+		move_and_slide()
+		# Keep the player inside the world
+		global_position = global_position.clamp(
+			world_bounds.position + margin,
+			world_bounds.end - margin
+		)
+		flame.visible = thrusting
+		if thrusting:
+			flame.scale.y = randf_range(0.6, 1.5) 
 
 
 func hit():
@@ -74,3 +82,12 @@ func _start_coolddown():
 	tween.tween_property(self, "modulate:a", 1.0, 0.1)
 	await get_tree().create_timer(cooldown_time).timeout
 	is_cooldown = false
+
+func shoot():
+	can_shoot = false
+	var bullet = BULLET.instantiate()
+	get_tree().current_scene.add_child(bullet)
+	bullet.global_position = $Marker2D.global_position
+	bullet.global_rotation = global_rotation
+	await get_tree().create_timer(fire_rate).timeout
+	can_shoot = true
