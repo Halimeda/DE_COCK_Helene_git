@@ -1,9 +1,11 @@
 [gd_scene format=3 uid="uid://brv4us25fxs16"]
 
 [ext_resource type="PackedScene" uid="uid://5im0t8ib485u" path="res://instanceScenes/ship.tscn" id="1_nk1ls"]
+[ext_resource type="Script" uid="uid://b72mrgo4poh3v" path="res://game_scene.gd" id="1_per0p"]
 [ext_resource type="PackedScene" uid="uid://ds73vtjask63a" path="res://instanceScenes/enemies.tscn" id="2_gnpia"]
 
 [node name="Node2D" type="Node2D" unique_id=1676658724]
+script = ExtResource("1_per0p")
 
 [node name="ship" parent="." unique_id=866000458 instance=ExtResource("1_nk1ls")]
 position = Vector2(526, 285)
