@@ -2,6 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://ca73b6ghtt04" path="res://assets/graphics/player/ship_E.png" id="1_4cq66"]
 [ext_resource type="Script" uid="uid://dikktatxd8ohm" path="res://scirpts/ship.gd" id="2_v4325"]
+[ext_resource type="Texture2D" uid="uid://dgc7ahyto711o" path="res://assets/graphics/effects/effect_yellow.png" id="3_ydwj3"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_yie12"]
 radius = 11.0
@@ -10,10 +11,15 @@ height = 46.0
 [node name="ship" type="CharacterBody2D" unique_id=866000458]
 script = ExtResource("2_v4325")
 
+[node name="Flame" type="Sprite2D" parent="." unique_id=2024181530]
+position = Vector2(0, 45.000004)
+scale = Vector2(0.44171235, 0.9440637)
+texture = ExtResource("3_ydwj3")
+
 [node name="CollisionPolygon2D" type="CollisionShape2D" parent="." unique_id=1993390857]
 position = Vector2(0, 4)
 shape = SubResource("CapsuleShape2D_yie12")
 debug_color = Color(0.84313726, 0.25490198, 0.7058824, 1)
 
-[node name="shipSprite" type="Sprite2D" parent="CollisionPolygon2D" unique_id=287153256]
+[node name="ShipSprite" type="Sprite2D" parent="CollisionPolygon2D" unique_id=287153256]
 texture = ExtResource("1_4cq66")
