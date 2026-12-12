@@ -1,4 +1,3 @@
-
 extends CharacterBody2D
 
 const BULLET = preload("res://instanceScenes/bullet.tscn")
@@ -10,15 +9,15 @@ signal died
 
 @export var speed: int = 400
 @export var max_lives: int = 5
-@export var fire_rate := 0.25   # seconds between shots
+@export var fire_rate: float = 0.25 # seconds between shots
 
 var lives: int
 var angular_speed: float = PI
-var margin:= Vector2(24, 24)
+var margin := Vector2(24, 24)
 var world_bounds: Rect2
 var is_cooldown: bool = false
 var cooldown_time: float = 1.5
-var can_shoot := true
+var can_shoot: bool = true
 
 
 func _set_lives(lives_number) -> void:
@@ -47,7 +46,7 @@ func movement(delta):
 		if thrusting:
 			velocity = forward * speed
 		elif Input.is_action_pressed("ui_down"):
-			velocity = -forward * speed
+			velocity = - forward * speed
 		else:
 			velocity = Vector2.ZERO
 		move_and_slide()
@@ -58,12 +57,12 @@ func movement(delta):
 		)
 		flame.visible = thrusting
 		if thrusting:
-			flame.scale.y = randf_range(0.6, 1.5) 
+			flame.scale.y = randf_range(0.6, 1.5)
 
 
 func hit():
 	if is_cooldown:
-		return   # ignore hits during invincibility
+		return # ignore hits during invincibility
 	print('Hit from ship')
 	_set_lives(-1)
 	hurt.emit(_get_lives())
@@ -77,7 +76,7 @@ func hit():
 func _start_coolddown():
 	is_cooldown = true
 	#change alpha to signal invincibility moment
-	var tween:Tween = create_tween().set_loops(int(cooldown_time / 0.5))
+	var tween: Tween = create_tween().set_loops(int(cooldown_time / 0.5))
 	tween.tween_property(self, "modulate:a", 0.2, 0.1)
 	tween.tween_property(self, "modulate:a", 1.0, 0.1)
 	await get_tree().create_timer(cooldown_time).timeout

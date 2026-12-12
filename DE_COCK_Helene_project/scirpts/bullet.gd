@@ -1,6 +1,6 @@
 extends Area2D
 
-@export var speed := 600.0
+@export var speed: float = 600.0
 
 func _ready():
 	add_to_group("bullets")

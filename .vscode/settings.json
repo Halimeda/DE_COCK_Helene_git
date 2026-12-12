@@ -1,0 +1,6 @@
+{
+    "[gdscript]": {
+        "editor.defaultFormatter": "geequlim.godot-tools",
+        "editor.formatOnSave": true
+    }
+}
