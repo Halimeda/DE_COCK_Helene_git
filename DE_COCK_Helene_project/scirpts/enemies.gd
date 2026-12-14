@@ -20,6 +20,9 @@ func _ready() -> void:
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta):
 	sprite.rotation += spin * delta
+	# Destroy the asteroid once it's outside the screen
+	if not get_viewport_rect().grow(100).has_point(global_position):
+		queue_free()
 
 func _on_body_entered(body: Node) -> void:
 	if body.has_method("hit"):
