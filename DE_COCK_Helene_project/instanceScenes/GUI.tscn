@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://evli6sd4e71n"]
+
+[ext_resource type="Script" uid="uid://bl8l8q2siadql" path="res://scripts/gui.gd" id="1_1g7qe"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_y5r3s"]
+font_size = 30
+font_color = Color(0.7294118, 0.5294118, 1, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_1g7qe"]
+font_size = 30
+font_color = Color(0.73136353, 0.52993345, 1, 1)
+
+[node name="Gui" type="CanvasLayer" unique_id=470675999]
+script = ExtResource("1_1g7qe")
+
+[node name="LivesLabel" type="Label" parent="." unique_id=1052438248]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -556.0
+offset_top = 20.0
+offset_right = -516.0
+offset_bottom = 43.0
+grow_horizontal = 2
+scale = Vector2(3.6923213, 2.6548762)
+text = "Lives :"
+label_settings = SubResource("LabelSettings_y5r3s")
+resize_font_to_fit = true
+
+[node name="ScoreLabel" type="Label" parent="." unique_id=1877829981]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -20.0
+offset_top = 20.0
+offset_right = 20.0
+offset_bottom = 43.0
+grow_horizontal = 2
+scale = Vector2(3.6923213, 2.6548762)
+text = "Score"
+label_settings = SubResource("LabelSettings_1g7qe")
+resize_font_to_fit = true

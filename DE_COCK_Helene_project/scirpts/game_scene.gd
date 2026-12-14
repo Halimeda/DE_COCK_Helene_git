@@ -4,17 +4,26 @@ const ASTEROID = preload("res://instanceScenes/enemies.tscn")
 
 @export var max_asteroids : int = 10
 
+@onready var gui = $Gui
 @onready var ship = $ship
 @onready var spawn_points = $SpawnPoints.get_children()
 @onready var spawn_timer = $SpawnTimer
+
 
 const MARGINSPAWN = 25
 
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+
+	# Show the starting values
+	gui.update_lives(ship.lives)
+	gui.update_score(ship.score)
+
 	ship.hurt.connect(_on_player_lives_changed)
 	ship.died.connect(_on_player_died)
+	ship.hurt.connect(gui.update_lives)
+	ship.score_changed.connect(gui.update_score)
 	_on_player_lives_changed(ship.lives) # show the starting lives
 
 	print(spawn_timer)
@@ -30,7 +39,7 @@ func _on_player_lives_changed(lives):
 	print("Lives: %d" % lives)
 
 func _on_player_died():
-	print("Game over")
+	gui.show_game_over()
 
 
 func spawn_asteroid():

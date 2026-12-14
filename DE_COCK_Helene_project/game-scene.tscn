@@ -2,9 +2,12 @@
 
 [ext_resource type="PackedScene" uid="uid://5im0t8ib485u" path="res://instanceScenes/ship.tscn" id="1_nk1ls"]
 [ext_resource type="Script" uid="uid://yowrgyy03p23" path="res://scirpts/game_scene.gd" id="1_per0p"]
+[ext_resource type="PackedScene" uid="uid://evli6sd4e71n" path="res://instanceScenes/GUI.tscn" id="2_per0p"]
 
 [node name="Node2D" type="Node2D" unique_id=1676658724]
 script = ExtResource("1_per0p")
+
+[node name="Gui" parent="." unique_id=470675999 instance=ExtResource("2_per0p")]
 
 [node name="SpawnTimer" type="Timer" parent="." unique_id=536244340]
 process_priority = 1
