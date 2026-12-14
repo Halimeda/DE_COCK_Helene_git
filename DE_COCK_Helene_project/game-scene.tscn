@@ -18,7 +18,7 @@ autostart = true
 position = Vector2(526, 285)
 wall_min_slide_angle = 0.5235988
 speed = 550
-fire_rate = 0.2
+fire_rate = 0.15
 
 [node name="SpawnPoints" type="Node2D" parent="." unique_id=530500593]
 
