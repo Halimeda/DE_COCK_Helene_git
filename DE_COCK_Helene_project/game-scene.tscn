@@ -1,11 +1,16 @@
 [gd_scene format=3 uid="uid://brv4us25fxs16"]
 
 [ext_resource type="PackedScene" uid="uid://5im0t8ib485u" path="res://instanceScenes/ship.tscn" id="1_nk1ls"]
-[ext_resource type="Script" uid="uid://b72mrgo4poh3v" path="res://game_scene.gd" id="1_per0p"]
+[ext_resource type="Script" uid="uid://yowrgyy03p23" path="res://scirpts/game_scene.gd" id="1_per0p"]
 [ext_resource type="PackedScene" uid="uid://ds73vtjask63a" path="res://instanceScenes/enemies.tscn" id="2_gnpia"]
 
 [node name="Node2D" type="Node2D" unique_id=1676658724]
 script = ExtResource("1_per0p")
+
+[node name="SpawnTimer" type="Timer" parent="." unique_id=536244340]
+process_priority = 1
+wait_time = 2.0
+autostart = true
 
 [node name="ship" parent="." unique_id=866000458 instance=ExtResource("1_nk1ls")]
 position = Vector2(526, 285)
@@ -22,3 +27,17 @@ position = Vector2(876, 406)
 
 [node name="Enemies4" parent="." unique_id=357952058 instance=ExtResource("2_gnpia")]
 position = Vector2(500, 97)
+
+[node name="SpawnPoints" type="Node2D" parent="." unique_id=530500593]
+
+[node name="Left" type="Marker2D" parent="SpawnPoints" unique_id=1075541912]
+position = Vector2(-63, 324)
+
+[node name="Top" type="Marker2D" parent="SpawnPoints" unique_id=395161185]
+position = Vector2(576, -59)
+
+[node name="Right" type="Marker2D" parent="SpawnPoints" unique_id=377656570]
+position = Vector2(1206, 324)
+
+[node name="Bottom" type="Marker2D" parent="SpawnPoints" unique_id=1740294144]
+position = Vector2(576, 705)

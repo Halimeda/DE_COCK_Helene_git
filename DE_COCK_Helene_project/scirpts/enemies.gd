@@ -15,6 +15,7 @@ func _ready() -> void:
 	var direction: Vector2 = global_position.direction_to(center).rotated(randf_range(-0.5, 0.5))
 	linear_velocity = direction * randf_range(min_speed, max_speed)
 	angular_velocity = randf_range(-max_spin, max_spin)
+	add_to_group("enemies")
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta):
