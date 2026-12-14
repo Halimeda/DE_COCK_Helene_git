@@ -11,7 +11,7 @@ const GAME_OVER = preload("res://instanceScenes/game_over_scene.tscn")
 @onready var spawn_timer = $SpawnTimer
 
 
-const MARGINSPAWN = 25
+const MARGINSPAWN: int = 25
 
 
 # Called when the node enters the scene tree for the first time.

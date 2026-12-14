@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://brv4us25fxs16"]
 
 [ext_resource type="PackedScene" uid="uid://5im0t8ib485u" path="res://instanceScenes/ship.tscn" id="1_nk1ls"]
-[ext_resource type="Script" uid="uid://yowrgyy03p23" path="res://scirpts/game_scene.gd" id="1_per0p"]
+[ext_resource type="Script" uid="uid://yowrgyy03p23" path="res://scripts/game_scene.gd" id="1_per0p"]
 [ext_resource type="PackedScene" uid="uid://evli6sd4e71n" path="res://instanceScenes/GUI.tscn" id="2_per0p"]
 [ext_resource type="PackedScene" uid="uid://ctfthe6s873y0" path="res://instanceScenes/start_scene.tscn" id="4_6uyn5"]
 

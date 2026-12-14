@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://ds73vtjask63a"]
 
-[ext_resource type="Script" uid="uid://cylx1uiqkp0xl" path="res://scirpts/enemies.gd" id="1_1gdyw"]
+[ext_resource type="Script" uid="uid://cylx1uiqkp0xl" path="res://scripts/enemies.gd" id="1_1gdyw"]
 [ext_resource type="Texture2D" uid="uid://c0dkhvplysfee" path="res://assets/graphics/enemies/meteor_detailedLarge.png" id="1_xi3vg"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_umps6"]
