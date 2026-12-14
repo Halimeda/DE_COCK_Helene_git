@@ -4,8 +4,8 @@ extends RigidBody2D
 @export var score: int = 50
 
 var spin: float = randf_range(-2.0, 2.0)
-var min_speed: float = 50.0
-var max_speed: float = 150.0
+var min_speed: float = 100.0
+var max_speed: float = 300.0
 var max_spin: float = 2.0
 var is_hit: bool = false
 
@@ -15,6 +15,10 @@ func _ready() -> void:
 	var direction: Vector2 = global_position.direction_to(center).rotated(randf_range(-0.5, 0.5))
 	linear_velocity = direction * randf_range(min_speed, max_speed)
 	angular_velocity = randf_range(-max_spin, max_spin)
+	linear_damp_mode = RigidBody2D.DAMP_MODE_REPLACE
+	linear_damp = 0
+	angular_damp_mode = RigidBody2D.DAMP_MODE_REPLACE
+	angular_damp = 0
 	add_to_group("enemies")
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
