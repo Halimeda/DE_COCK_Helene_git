@@ -29,6 +29,7 @@ func _ready() -> void:
 	print(spawn_timer)
 	print("test")
 	spawn_timer.timeout.connect(spawn_asteroid)
+	get_tree().paused = true
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
