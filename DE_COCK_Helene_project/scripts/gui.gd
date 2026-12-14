@@ -8,6 +8,3 @@ func update_lives(lives: int):
 
 func update_score(score: int):
 	score_label.text = "Score: %d" % score
-
-func show_game_over():
-	lives_label.text = "Game over"
