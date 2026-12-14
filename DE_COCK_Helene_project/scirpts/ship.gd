@@ -4,6 +4,7 @@ const BULLET = preload("res://instanceScenes/bullet.tscn")
 
 signal hurt(lives)
 signal died
+signal score_changed(score)
 
 @onready var flame: Sprite2D = $Flame
 
@@ -18,13 +19,23 @@ var world_bounds: Rect2
 var is_cooldown: bool = false
 var cooldown_time: float = 1.5
 var can_shoot: bool = true
+var score: int = 0
 
 
 func set_lives(lives_number) -> void:
 	lives += min(lives_number, max_lives)
+	hurt.emit(lives)
 
 func get_lives() -> int:
 	return lives
+
+func set_score(score_amount) -> void:
+	score += score_amount
+	score_changed.emit(score)
+	print(score, " Score change")
+
+func get_score() -> int:
+	return score
 
 func _ready() -> void:
 	world_bounds = get_viewport_rect()
@@ -65,7 +76,6 @@ func hit():
 		return # ignore hits during invincibility
 	print('Hit from ship')
 	set_lives(-1)
-	hurt.emit(get_lives())
 	start_coolddown()
 	print(get_lives())
 	if lives <= 0:
@@ -85,6 +95,7 @@ func start_coolddown():
 func shoot():
 	can_shoot = false
 	var bullet = BULLET.instantiate()
+	bullet.ship = self
 	get_tree().current_scene.add_child(bullet)
 	bullet.global_position = $Marker2D.global_position
 	bullet.global_rotation = global_rotation

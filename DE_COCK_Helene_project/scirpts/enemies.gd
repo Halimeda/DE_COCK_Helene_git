@@ -1,12 +1,13 @@
 extends RigidBody2D
 
 @onready var sprite: Sprite2D = $Sprite2D
-
+@export var score: int = 50
 
 var spin: float = randf_range(-2.0, 2.0)
 var min_speed: float = 50.0
 var max_speed: float = 150.0
 var max_spin: float = 2.0
+var is_hit: bool = false
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -24,5 +25,11 @@ func _on_body_entered(body: Node) -> void:
 		body.hit()
 
 func hit():
+	# Avoid add same score 2 times
+	if is_hit:
+		return 0
+	is_hit = true
 	print('hit asteroid')
-	# TODO: split into smaller asteroids, score, explosion...
+	queue_free()
+	return score
+	# TODO: split into smaller asteroids, explosion...
