@@ -1,6 +1,7 @@
 extends Node2D
 
 const ASTEROID = preload("res://instanceScenes/enemies.tscn")
+const GAME_OVER = preload("res://instanceScenes/game_over_scene.tscn")
 
 @export var max_asteroids : int = 10
 
@@ -15,7 +16,7 @@ const MARGINSPAWN = 25
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-
+	get_tree().paused = true
 	# Show the starting values
 	gui.update_lives(ship.lives)
 	gui.update_score(ship.score)
@@ -29,7 +30,6 @@ func _ready() -> void:
 	print(spawn_timer)
 	print("test")
 	spawn_timer.timeout.connect(spawn_asteroid)
-	get_tree().paused = true
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -40,7 +40,11 @@ func _on_player_lives_changed(lives):
 	print("Lives: %d" % lives)
 
 func _on_player_died():
-	gui.show_game_over()
+	var final_score: int = ship.score
+	await get_tree().create_timer(1.5).timeout
+	var game_over = GAME_OVER.instantiate()
+	game_over.score = final_score   # ← passing the score
+	get_tree().change_scene_to_node(game_over)
 
 
 func spawn_asteroid():

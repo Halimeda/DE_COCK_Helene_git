@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://5im0t8ib485u" path="res://instanceScenes/ship.tscn" id="1_nk1ls"]
 [ext_resource type="Script" uid="uid://yowrgyy03p23" path="res://scirpts/game_scene.gd" id="1_per0p"]
 [ext_resource type="PackedScene" uid="uid://evli6sd4e71n" path="res://instanceScenes/GUI.tscn" id="2_per0p"]
+[ext_resource type="PackedScene" uid="uid://ctfthe6s873y0" path="res://instanceScenes/start_scene.tscn" id="4_6uyn5"]
 
 [node name="Node2D" type="Node2D" unique_id=1676658724]
 script = ExtResource("1_per0p")
@@ -33,3 +34,18 @@ position = Vector2(1206, 324)
 
 [node name="Bottom" type="Marker2D" parent="SpawnPoints" unique_id=1740294144]
 position = Vector2(576, 705)
+
+[node name="Background" type="CanvasLayer" parent="." unique_id=1292703350]
+layer = -1
+follow_viewport_enabled = true
+
+[node name="ColorRect" type="ColorRect" parent="Background" unique_id=915424354]
+show_behind_parent = true
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.05882353, 0, 0.13725491, 0.9647059)
+
+[node name="StartScene" parent="." unique_id=1785307304 instance=ExtResource("4_6uyn5")]
