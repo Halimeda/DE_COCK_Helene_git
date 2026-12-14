@@ -20,15 +20,15 @@ var cooldown_time: float = 1.5
 var can_shoot: bool = true
 
 
-func _set_lives(lives_number) -> void:
+func set_lives(lives_number) -> void:
 	lives += min(lives_number, max_lives)
 
-func _get_lives() -> int:
+func get_lives() -> int:
 	return lives
 
 func _ready() -> void:
 	world_bounds = get_viewport_rect()
-	_set_lives(max_lives)
+	set_lives(max_lives)
 
 func _physics_process(delta):
 	movement(delta)
@@ -64,16 +64,16 @@ func hit():
 	if is_cooldown:
 		return # ignore hits during invincibility
 	print('Hit from ship')
-	_set_lives(-1)
-	hurt.emit(_get_lives())
-	_start_coolddown()
-	print(_get_lives())
+	set_lives(-1)
+	hurt.emit(get_lives())
+	start_coolddown()
+	print(get_lives())
 	if lives <= 0:
 		died.emit()
 		print('dead')
 		return
 
-func _start_coolddown():
+func start_coolddown():
 	is_cooldown = true
 	#change alpha to signal invincibility moment
 	var tween: Tween = create_tween().set_loops(int(cooldown_time / 0.5))
