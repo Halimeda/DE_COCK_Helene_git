@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://d12kdxne5gl1c"]
 
 [ext_resource type="Script" uid="uid://b0gurmliyowri" path="res://scripts/game_over_scene.gd" id="1_l7m05"]
-[ext_resource type="PackedScene" uid="uid://b4f8bupslaabs" path="res://instanceScenes/background.tscn" id="2_3pay1"]
+[ext_resource type="PackedScene" uid="uid://b4f8bupslaabs" path="res://scenes/background.tscn" id="2_3pay1"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_l6lgf"]
 font_size = 20

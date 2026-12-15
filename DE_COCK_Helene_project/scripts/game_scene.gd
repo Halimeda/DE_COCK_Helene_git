@@ -2,8 +2,8 @@ class_name GameController
 
 extends Node2D
 
-const ASTEROID: PackedScene = preload("res://instanceScenes/enemies.tscn")
-const GAME_OVER: PackedScene = preload("res://instanceScenes/game_over_scene.tscn")
+const ASTEROID: PackedScene = preload("res://scenes/enemies.tscn")
+const GAME_OVER: PackedScene = preload("res://scenes/game_over_scene.tscn")
 
 @export var max_asteroids: int = 10
 

@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://brv4us25fxs16"]
+
+[ext_resource type="Script" uid="uid://yowrgyy03p23" path="res://scripts/game_scene.gd" id="1_00j5l"]
+[ext_resource type="PackedScene" uid="uid://evli6sd4e71n" path="res://scenes/GUI.tscn" id="2_4r443"]
+[ext_resource type="PackedScene" uid="uid://5im0t8ib485u" path="res://scenes/ship.tscn" id="3_wj5a5"]
+[ext_resource type="PackedScene" uid="uid://ctfthe6s873y0" path="res://scenes/start_scene.tscn" id="4_ktbvu"]
+[ext_resource type="PackedScene" uid="uid://b4f8bupslaabs" path="res://scenes/background.tscn" id="5_uqd5o"]
+
+[node name="Node2D" type="Node2D" unique_id=1676658724]
+script = ExtResource("1_00j5l")
+
+[node name="Gui" parent="." unique_id=470675999 instance=ExtResource("2_4r443")]
+
+[node name="SpawnTimer" type="Timer" parent="." unique_id=536244340]
+process_priority = 1
+wait_time = 2.0
+autostart = true
+
+[node name="ship" parent="." unique_id=866000458 instance=ExtResource("3_wj5a5")]
+position = Vector2(526, 285)
+wall_min_slide_angle = 0.5235988
+speed = 550
+fire_rate = 0.15
+
+[node name="SpawnPoints" type="Node2D" parent="." unique_id=530500593]
+
+[node name="Left" type="Marker2D" parent="SpawnPoints" unique_id=1075541912]
+position = Vector2(-63, 324)
+
+[node name="Top" type="Marker2D" parent="SpawnPoints" unique_id=395161185]
+position = Vector2(576, -59)
+
+[node name="Right" type="Marker2D" parent="SpawnPoints" unique_id=377656570]
+position = Vector2(1206, 324)
+
+[node name="Bottom" type="Marker2D" parent="SpawnPoints" unique_id=1740294144]
+position = Vector2(576, 705)
+
+[node name="StartScene" parent="." unique_id=1785307304 instance=ExtResource("4_ktbvu")]
+
+[node name="Background" parent="." unique_id=1118563262 instance=ExtResource("5_uqd5o")]

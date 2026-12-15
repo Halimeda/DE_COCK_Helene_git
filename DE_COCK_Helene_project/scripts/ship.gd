@@ -2,7 +2,7 @@ class_name PlayerShip
 
 extends CharacterBody2D
 
-const BULLET: PackedScene = preload("res://instanceScenes/bullet.tscn")
+const BULLET: PackedScene = preload("res://scenes/bullet.tscn")
 
 signal hurt(lives)
 signal died
