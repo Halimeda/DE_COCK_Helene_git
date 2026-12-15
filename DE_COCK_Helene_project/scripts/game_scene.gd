@@ -28,11 +28,6 @@ func _ready() -> void:
 	gui.visible = false
 	spawn_timer.timeout.connect(spawn_asteroid)
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
-
-
 func _on_player_died():
 	var final_score: int = ship.score
 	for child in get_tree().get_nodes_in_group("enemies"):
