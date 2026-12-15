@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://d12kdxne5gl1c"]
 
 [ext_resource type="Script" uid="uid://b0gurmliyowri" path="res://scripts/game_over_scene.gd" id="1_l7m05"]
+[ext_resource type="PackedScene" uid="uid://b4f8bupslaabs" path="res://instanceScenes/background.tscn" id="2_3pay1"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_l6lgf"]
 font_size = 20
@@ -12,14 +13,6 @@ font_color = Color(0.74509805, 0.49803922, 1, 1)
 
 [node name="GameOverScene" type="CanvasLayer" unique_id=1717069100]
 script = ExtResource("1_l7m05")
-
-[node name="Background" type="ColorRect" parent="." unique_id=1566410186]
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-color = Color(0.05882353, 0, 0.13725491, 1)
 
 [node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1549255795]
 anchors_preset = 8
@@ -51,3 +44,5 @@ horizontal_alignment = 1
 [node name="Restart" type="Button" parent="VBoxContainer" unique_id=958979742]
 layout_mode = 2
 text = "Play Again !"
+
+[node name="Background" parent="." unique_id=1118563262 instance=ExtResource("2_3pay1")]

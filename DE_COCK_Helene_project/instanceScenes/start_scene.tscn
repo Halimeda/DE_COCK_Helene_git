@@ -7,14 +7,6 @@ process_mode = 3
 follow_viewport_enabled = true
 script = ExtResource("1_r7x4h")
 
-[node name="ColorRect" type="ColorRect" parent="." unique_id=486746202]
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-color = Color(0.0584956, 0.0011078977, 0.13867188, 1)
-
 [node name="Button" type="Button" parent="." unique_id=865232808]
 custom_minimum_size = Vector2(200, 60)
 anchors_preset = 8

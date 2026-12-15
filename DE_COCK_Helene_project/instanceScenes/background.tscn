@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://b4f8bupslaabs"]
+
+[ext_resource type="Script" uid="uid://deepcs0lag5jy" path="res://scripts/background.gd" id="1_y1pji"]
+[ext_resource type="Texture2D" uid="uid://c47ustlte5ojm" path="res://assets/graphics/background/star_large.png" id="2_68uqf"]
+[ext_resource type="Texture2D" uid="uid://b15omafqk5bmw" path="res://assets/graphics/background/station_A.png" id="2_dx73a"]
+[ext_resource type="Texture2D" uid="uid://db0do38s6aw81" path="res://assets/graphics/background/station_B.png" id="3_e0v6e"]
+[ext_resource type="Texture2D" uid="uid://1g4icbnwmyq3" path="res://assets/graphics/background/star_medium.png" id="3_xu1rc"]
+[ext_resource type="Texture2D" uid="uid://cf1m64gm24fp5" path="res://assets/graphics/background/station_C.png" id="4_68uqf"]
+[ext_resource type="Texture2D" uid="uid://bourdj7un0fuk" path="res://assets/graphics/background/star_small.png" id="4_ua53n"]
+
+[node name="Background" type="CanvasLayer" unique_id=1118563262]
+layer = -1
+script = ExtResource("1_y1pji")
+star_textures = Array[Texture2D]([ExtResource("2_68uqf"), ExtResource("3_xu1rc"), ExtResource("4_ua53n")])
+satellite_textures = Array[Texture2D]([ExtResource("2_dx73a"), ExtResource("3_e0v6e"), ExtResource("4_68uqf")])
+star_colors = Array[Color]([Color(0.84669584, 1.805452, 1.8626912, 1), Color(1.7951717, 1.4310673, 0.8664747, 1), Color(1.7951723, 0.90589726, 0.97536427, 1), Color(1.7951723, 1.1280718, 0.7704509, 1), Color(1.7951723, 0.9217521, 0.8667335, 1)])
+satellite_colors = Array[Color]([Color(1, 0.9359547, 0.54999226, 1), Color(0.8574097, 0.9049497, 0.9525117, 1), Color(0.6509804, 0.6784314, 0.72156864, 1)])
+stars_count = 150
+satellites_count = 8
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=475018693]
+show_behind_parent = true
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.05882353, 0, 0.13725491, 0.9647059)
+metadata/_edit_use_anchors_ = true
+
+[node name="stars" type="Node2D" parent="." unique_id=1890360265]
+
+[node name="satellites" type="Node2D" parent="." unique_id=1882913835]
