@@ -32,7 +32,6 @@ func get_lives() -> int:
 func set_score(score_amount) -> void:
 	score += score_amount
 	score_changed.emit(score)
-	print(score, " Score change")
 
 func get_score() -> int:
 	return score
@@ -75,11 +74,9 @@ func hit():
 	if is_cooldown:
 		return # ignore hits during invincibility
 	set_lives(-1)
-	print(get_lives())
 	if lives <= 0:
 		collision_layer = 0
 		died.emit()
-		print('dead')
 		return
 	start_coolddown()
 

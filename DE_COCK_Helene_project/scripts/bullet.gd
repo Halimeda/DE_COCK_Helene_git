@@ -18,7 +18,6 @@ func _physics_process(delta):
 func _on_body_entered(body):
 		if body.has_method("hit"):
 			var score = body.hit()
-			print(score)
 			# Ensure player still exist before adding score
 			if is_instance_valid(ship) and score:
 				ship.set_score(score)
