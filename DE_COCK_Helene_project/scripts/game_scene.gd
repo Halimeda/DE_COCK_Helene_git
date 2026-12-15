@@ -25,6 +25,7 @@ func _ready() -> void:
 	ship.hurt.connect(gui.update_lives)
 	ship.score_changed.connect(gui.update_score)
 	ship.visible = false
+	gui.visible = false
 	spawn_timer.timeout.connect(spawn_asteroid)
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
