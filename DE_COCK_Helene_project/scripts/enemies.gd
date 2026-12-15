@@ -1,9 +1,13 @@
 extends RigidBody2D
 
-enum Size { LARGE, MEDIUM, SMALL }
+enum Size {LARGE, MEDIUM, SMALL}
 
-const SCALES = { Size.LARGE: 2.0, Size.MEDIUM: 1.5, Size.SMALL: 0.9 }
-const SCORES = { Size.LARGE: 50, Size.MEDIUM: 100, Size.SMALL: 150 }
+const SCALES: Array[float] = [2.0, 1.5, 0.9]
+const SCORES: Array[int] = [50, 100, 150]
+
+@export var large_textures: Array[Texture2D] = []
+@export var medium_textures: Array[Texture2D] = []
+@export var small_textures: Array[Texture2D] = []
 
 @export var size: Size = Size.LARGE
 @export var split_angle: float = 45.0        
@@ -23,9 +27,27 @@ var start_velocity := Vector2.ZERO   # set by the parent asteroid when it splits
 func _ready() -> void:
 	add_to_group("enemies")
 
+	# Pick a random texture from the matching size array
+	var pool: Array[Texture2D] = []
+	match size:
+		Size.LARGE:
+			pool = large_textures
+		Size.MEDIUM:
+			pool = medium_textures
+		Size.SMALL:
+			pool = small_textures
+
+	if not pool.is_empty():
+		sprite.texture = pool.pick_random()
+
 	# Apply the size
 	sprite.scale = Vector2.ONE * SCALES[size]
 	collision.scale = Vector2.ONE * SCALES[size]
+
+	if collision.shape is CircleShape2D and sprite.texture != null:
+		collision.shape = collision.shape.duplicate()
+		collision.shape.radius = (sprite.texture.get_width() * 0.45)
+
 
 	# No slowing down in space
 	linear_damp_mode = RigidBody2D.DAMP_MODE_REPLACE
@@ -67,14 +89,15 @@ func hit() -> int:
 	queue_free()
 	return SCORES[size]
 
-
 func next_size() -> Size:
 	match size:
 		Size.LARGE:
 			return Size.MEDIUM
-		_:
+		Size.MEDIUM:
 			return Size.SMALL
-
+		Size.SMALL:
+			return Size.SMALL
+	return Size.SMALL
 
 func split() -> void:
 	var direction := linear_velocity.normalized()

@@ -2,6 +2,12 @@
 
 [ext_resource type="Script" uid="uid://cylx1uiqkp0xl" path="res://scripts/enemies.gd" id="1_1gdyw"]
 [ext_resource type="Texture2D" uid="uid://c0dkhvplysfee" path="res://assets/graphics/enemies/meteor_detailedLarge.png" id="1_xi3vg"]
+[ext_resource type="Texture2D" uid="uid://evu6r33gik08" path="res://assets/graphics/enemies/meteor_squareDetailedLarge.png" id="3_qqoc0"]
+[ext_resource type="Texture2D" uid="uid://dqxbxpb6snxcd" path="res://assets/graphics/enemies/meteor_large.png" id="4_i5sva"]
+[ext_resource type="Texture2D" uid="uid://m8h7wm6pppm4" path="res://assets/graphics/enemies/meteor_detailedSmall.png" id="6_1wa73"]
+[ext_resource type="Texture2D" uid="uid://cu5fpt31krqyj" path="res://assets/graphics/enemies/meteor_small.png" id="7_fqb6p"]
+[ext_resource type="Texture2D" uid="uid://thnu7b3qkde0" path="res://assets/graphics/enemies/meteor_squareDetailedSmall.png" id="8_bsemp"]
+[ext_resource type="Texture2D" uid="uid://b4mj4pvctdtpt" path="res://assets/graphics/enemies/meteor_squareSmall.png" id="9_1gf2r"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_umps6"]
 radius = 23.086792
@@ -14,6 +20,9 @@ gravity_scale = 0.0
 contact_monitor = true
 max_contacts_reported = 5
 script = ExtResource("1_1gdyw")
+large_textures = Array[Texture2D]([ExtResource("1_xi3vg"), ExtResource("3_qqoc0"), ExtResource("4_i5sva")])
+medium_textures = Array[Texture2D]([ExtResource("7_fqb6p"), ExtResource("8_bsemp"), ExtResource("6_1wa73")])
+small_textures = Array[Texture2D]([ExtResource("7_fqb6p"), ExtResource("9_1gf2r")])
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=838513185]
 texture = ExtResource("1_xi3vg")
