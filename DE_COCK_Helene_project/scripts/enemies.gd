@@ -10,8 +10,8 @@ const SCORES: Array[int] = [50, 100, 150]
 @export var small_textures: Array[Texture2D] = []
 
 @export var size: Size = Size.LARGE
-@export var split_angle: float = 45.0        
-@export var split_speed_boost: float = 1.2  
+@export var split_angle: float = 45.0
+@export var split_speed_boost: float = 1.2
 
 @onready var sprite: Sprite2D = $Sprite2D
 @onready var collision: CollisionShape2D = $CollisionShape2D
@@ -21,7 +21,8 @@ var min_speed: float = 100.0
 var max_speed: float = 300.0
 var max_spin: float = 2.0
 var is_hit: bool = false
-var start_velocity := Vector2.ZERO   # set by the parent asteroid when it splits
+var start_velocity := Vector2.ZERO
+var target_speed: float = 0.0
 
 
 func _ready() -> void:
@@ -51,9 +52,14 @@ func _ready() -> void:
 
 	# No slowing down in space
 	linear_damp_mode = RigidBody2D.DAMP_MODE_REPLACE
-	linear_damp = 0
+	linear_damp = 0.0
 	angular_damp_mode = RigidBody2D.DAMP_MODE_REPLACE
-	angular_damp = 0
+	angular_damp = 0.0
+	
+	var mat := PhysicsMaterial.new()
+	mat.bounce = 1.0
+	mat.friction = 0.0
+	physics_material_override = mat
 
 	if start_velocity != Vector2.ZERO:
 		# Piece from a split: use the direction given by the parent
@@ -64,10 +70,18 @@ func _ready() -> void:
 		var direction: Vector2 = global_position.direction_to(center).rotated(randf_range(-0.5, 0.5))
 		linear_velocity = direction * randf_range(min_speed, max_speed)
 
+	target_speed = linear_velocity.length()
 	angular_velocity = randf_range(-max_spin, max_spin)
 
 
-func _process(delta):
+func _integrate_forces(state: PhysicsDirectBodyState2D) -> void:
+	if state.linear_velocity.length_squared() > 0.01:
+		state.linear_velocity = state.linear_velocity.normalized() * target_speed
+	else:
+		state.linear_velocity = Vector2.RIGHT.rotated(randf() * TAU) * target_speed
+
+
+func _process(delta: float) -> void:
 	sprite.rotation += spin * delta
 	# Destroy the asteroid once it's outside the screen
 	if not get_viewport_rect().grow(100).has_point(global_position):
@@ -103,9 +117,9 @@ func split() -> void:
 	var direction := linear_velocity.normalized()
 	if direction == Vector2.ZERO:
 		direction = Vector2.RIGHT
-	var speed := linear_velocity.length() * split_speed_boost
+	var speed := target_speed * split_speed_boost
 
-	for side in [-1, 1]: #Ensure one piece go left, one right
+	for side in [-1, 1]:
 		var piece_direction := direction.rotated(deg_to_rad(split_angle) * side)
 		var piece = load(scene_file_path).instantiate()
 		piece.size = next_size()
