@@ -1,3 +1,5 @@
+class_name PlayerShip
+
 extends CharacterBody2D
 
 const BULLET = preload("res://instanceScenes/bullet.tscn")
@@ -40,18 +42,18 @@ func _ready() -> void:
 	world_bounds = get_viewport_rect()
 	set_lives(max_lives)
 
-func _physics_process(delta):
+func _physics_process(delta) -> void:
 	movement(delta)
 	if Input.is_action_pressed("shoot") and can_shoot:
 		shoot()
 
 
-func movement(delta):
-		var direction := Input.get_axis("ui_left", "ui_right")
+func movement(delta) -> void:
+		var direction: float = Input.get_axis("ui_left", "ui_right")
 		rotation += angular_speed * direction * delta
 
-		var forward := Vector2.UP.rotated(rotation)
-		var thrusting := Input.is_action_pressed("ui_up")
+		var forward: Vector2 = Vector2.UP.rotated(rotation)
+		var thrusting: bool = Input.is_action_pressed("ui_up")
 
 		if thrusting:
 			velocity = forward * speed
@@ -70,7 +72,7 @@ func movement(delta):
 			flame.scale.y = randf_range(0.6, 1.5)
 
 
-func hit():
+func hit() -> void:
 	if is_cooldown:
 		return # ignore hits during invincibility
 	set_lives(-1)
@@ -80,7 +82,7 @@ func hit():
 		return
 	start_coolddown()
 
-func start_coolddown():
+func start_coolddown() -> void:
 	is_cooldown = true
 	#change alpha to signal invincibility moment
 	var tween: Tween = create_tween().set_loops(int(cooldown_time / 0.5))
@@ -89,9 +91,9 @@ func start_coolddown():
 	await get_tree().create_timer(cooldown_time).timeout
 	is_cooldown = false
 
-func shoot():
+func shoot() -> void:
 	can_shoot = false
-	var bullet = BULLET.instantiate()
+	var bullet: Area2D = BULLET.instantiate()
 	bullet.ship = self
 	get_tree().current_scene.add_child(bullet)
 	bullet.global_position = $Marker2D.global_position

@@ -1,3 +1,5 @@
+class_name Enemy
+
 extends RigidBody2D
 
 enum Size {LARGE, MEDIUM, SMALL}
@@ -56,7 +58,7 @@ func _ready() -> void:
 	angular_damp_mode = RigidBody2D.DAMP_MODE_REPLACE
 	angular_damp = 0.0
 	
-	var mat := PhysicsMaterial.new()
+	var mat: PhysicsMaterial = PhysicsMaterial.new()
 	mat.bounce = 1.0
 	mat.friction = 0.0
 	physics_material_override = mat
@@ -114,14 +116,14 @@ func next_size() -> Size:
 	return Size.SMALL
 
 func split() -> void:
-	var direction := linear_velocity.normalized()
+	var direction: Vector2 = linear_velocity.normalized()
 	if direction == Vector2.ZERO:
 		direction = Vector2.RIGHT
-	var speed := target_speed * split_speed_boost
+	var speed: float = target_speed * split_speed_boost
 
 	for side in [-1, 1]:
-		var piece_direction := direction.rotated(deg_to_rad(split_angle) * side)
-		var piece = load(scene_file_path).instantiate()
+		var piece_direction: Vector2 = direction.rotated(deg_to_rad(split_angle) * side)
+		var piece: RigidBody2D = load(scene_file_path).instantiate()
 		piece.size = next_size()
 		piece.start_velocity = piece_direction * speed
 		piece.position = global_position + piece_direction * 20.0
