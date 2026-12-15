@@ -74,14 +74,14 @@ func movement(delta):
 func hit():
 	if is_cooldown:
 		return # ignore hits during invincibility
-	print('Hit from ship')
 	set_lives(-1)
-	start_coolddown()
 	print(get_lives())
 	if lives <= 0:
+		collision_layer = 0
 		died.emit()
 		print('dead')
 		return
+	start_coolddown()
 
 func start_coolddown():
 	is_cooldown = true

@@ -35,7 +35,10 @@ func _process(delta: float) -> void:
 
 func _on_player_died():
 	var final_score: int = ship.score
-	await get_tree().create_timer(1.5).timeout
+	for child in get_tree().get_nodes_in_group("enemies"):
+		child.queue_free()
+	ship.visible = false
+	await get_tree().create_timer(0.5).timeout
 	var game_over = GAME_OVER.instantiate()
 	game_over.score = final_score # ← passing the score
 	get_tree().change_scene_to_node(game_over)
