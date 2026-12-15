@@ -47,7 +47,7 @@ func _ready() -> void:
 
 	if collision.shape is CircleShape2D and sprite.texture != null:
 		collision.shape = collision.shape.duplicate()
-		collision.shape.radius = (sprite.texture.get_width() * 0.45)
+		collision.shape.radius = (sprite.texture.get_width() * 0.25)
 
 
 	# No slowing down in space

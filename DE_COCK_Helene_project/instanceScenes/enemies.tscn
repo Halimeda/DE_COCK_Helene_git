@@ -10,7 +10,7 @@
 [ext_resource type="Texture2D" uid="uid://b4mj4pvctdtpt" path="res://assets/graphics/enemies/meteor_squareSmall.png" id="9_1gf2r"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_umps6"]
-radius = 23.086792
+radius = 20.0
 
 [node name="Enemies" type="RigidBody2D" unique_id=2120045464]
 disable_mode = 1
@@ -27,7 +27,7 @@ small_textures = Array[Texture2D]([ExtResource("7_fqb6p"), ExtResource("9_1gf2r"
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=838513185]
 texture = ExtResource("1_xi3vg")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1749369616]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=740974523]
 shape = SubResource("CircleShape2D_umps6")
 debug_color = Color(0.88235295, 0, 0.8117647, 0.64705884)
 
